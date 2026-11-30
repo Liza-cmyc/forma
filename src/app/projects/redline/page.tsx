@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { ReelCarousel } from "@/components/reel-carousel";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { episodes } from "@/data/episodes";
@@ -229,6 +230,9 @@ export default function RedlinePage() {
               title="Смотреть REDLINE"
               description="Главный опубликованный кейс студии. Эпизоды выходят в формате Reels / 9:16, основной язык — русский, субтитров в сборке нет."
             />
+            <div className="mt-14">
+              <ReelCarousel />
+            </div>
             <div className="mt-14 space-y-6">
               {episodes.map((episode, index) => (
                 <Reveal key={episode.id} delay={index * 60}>
@@ -279,6 +283,7 @@ export default function RedlinePage() {
                         <video
                           controls
                           playsInline
+                          muted
                           preload="metadata"
                           poster={episode.poster}
                           className="aspect-video w-full"

@@ -20,6 +20,7 @@ export interface Episode {
   source: string | null;
   poster?: string;
   video?: string;
+  reelUrl?: string;
   stats: EpisodeStats | null;
 }
 
@@ -80,7 +81,7 @@ export const episodes: Episode[] = [
     duration: null,
     format: "Reels / 9:16",
     source: null,
-    poster: "/media/forma/projects/redline/episodes/s01e04/title_frame.png",
+    poster: "/media/forma/projects/redline/frames/010.png",
     video: "/media/forma/projects/redline/episodes/s01e04/title.mp4",
     stats: null,
   },
