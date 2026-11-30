@@ -10,6 +10,7 @@ export interface Project {
   featured?: boolean;
   href: string;
   accent: string;
+  instagram?: string;
 }
 
 export const projects: Project[] = [
@@ -25,5 +26,6 @@ export const projects: Project[] = [
     featured: true,
     href: "/projects/redline",
     accent: "#C8102E",
+    instagram: "https://www.instagram.com/redline.universe/",
   },
 ];

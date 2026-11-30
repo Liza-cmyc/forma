@@ -117,6 +117,19 @@ export default function RedlinePage() {
                   Обсудить проект
                 </Link>
               </div>
+              {redline?.instagram ? (
+                <p className="mt-8 text-sm text-forma-body">
+                  Официальный Instagram:{" "}
+                  <a
+                    href={redline.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-forma-accent underline-offset-4 hover:underline"
+                  >
+                    redline.universe
+                  </a>
+                </p>
+              ) : null}
             </Reveal>
           </div>
         </section>

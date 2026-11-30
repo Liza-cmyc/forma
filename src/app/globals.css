@@ -54,12 +54,30 @@
   }
 }
 
+@keyframes hero-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(30px, -24px, 0) scale(1.05);
+  }
+}
+
 .hero-visual {
   animation: forma-float 16s ease-in-out infinite;
 }
 
 .hero-visual-slow {
   animation: forma-float-slow 22s ease-in-out infinite;
+}
+
+.hero-blob {
+  animation: hero-drift 18s ease-in-out infinite;
+}
+
+.hero-blob-red {
+  animation: hero-drift 24s ease-in-out infinite reverse;
 }
 
 @media (prefers-reduced-motion: reduce) {
