@@ -277,6 +277,20 @@ export default function RedlinePage() {
                         {episode.stats.subscriptions ? <span>Новые подписки: {episode.stats.subscriptions}</span> : null}
                       </div>
                     ) : null}
+                    {episode.video ? (
+                      <div className="mt-6 overflow-hidden rounded-2xl border border-forma-line bg-black">
+                        <video
+                          controls
+                          playsInline
+                          preload="metadata"
+                          poster={episode.poster}
+                          className="aspect-video w-full"
+                        >
+                          <source src={episode.video} />
+                          Ваш браузер не поддерживает видео.
+                        </video>
+                      </div>
+                    ) : null}
                   </article>
                 </Reveal>
               ))}
