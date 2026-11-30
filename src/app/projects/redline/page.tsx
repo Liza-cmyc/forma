@@ -258,9 +258,6 @@ export default function RedlinePage() {
                           : "Готова"}
                       </span>
                     </div>
-                    <p className="mt-4 max-w-3xl text-base leading-relaxed text-forma-body">
-                      {episode.synopsis}
-                    </p>
                     <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-sm text-forma-body">
                       {episode.duration ? <div>Длительность: {episode.duration}</div> : null}
                       {episode.format ? <div>Формат: {episode.format}</div> : null}
