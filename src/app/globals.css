@@ -40,7 +40,7 @@
     transform: translateY(0) rotate(0deg);
   }
   50% {
-    transform: translateY(-18px) rotate(2deg);
+    transform: translateY(-26px) rotate(2deg);
   }
 }
 
@@ -50,7 +50,7 @@
     transform: translateY(0) rotate(0deg);
   }
   50% {
-    transform: translateY(-30px) rotate(-2deg);
+    transform: translateY(-38px) rotate(-2deg);
   }
 }
 
@@ -60,16 +60,16 @@
     transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    transform: translate3d(30px, -24px, 0) scale(1.05);
+    transform: translate3d(48px, -36px, 0) scale(1.06);
   }
 }
 
 .hero-visual {
-  animation: forma-float 16s ease-in-out infinite;
+  animation: forma-float 14s ease-in-out infinite;
 }
 
 .hero-visual-slow {
-  animation: forma-float-slow 22s ease-in-out infinite;
+  animation: forma-float-slow 18s ease-in-out infinite;
 }
 
 .hero-blob {

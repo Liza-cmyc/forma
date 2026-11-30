@@ -20,50 +20,50 @@ export function HeroVisual() {
         </radialGradient>
       </defs>
 
-      <circle cx="1120" cy="180" r="460" fill="url(#forma-glow-red)" />
-      <circle cx="1180" cy="180" r="420" fill="url(#forma-glow)" />
+      <circle cx="1180" cy="180" r="460" fill="url(#forma-glow-red)" />
+      <circle cx="1260" cy="180" r="420" fill="url(#forma-glow)" />
 
       <circle
-        cx="700"
+        cx="760"
         cy="470"
         r="330"
         fill="none"
         stroke="#D8D4CC"
-        strokeOpacity="0.22"
+        strokeOpacity="0.16"
         strokeWidth="1"
       />
       <circle
-        cx="700"
+        cx="760"
         cy="470"
         r="330"
         fill="none"
         stroke="#8FD8E6"
-        strokeOpacity="0.35"
+        strokeOpacity="0.2"
         strokeWidth="1"
         strokeDasharray="2 10"
       />
-      <circle cx="700" cy="470" r="128" fill="#D8D4CC" fillOpacity="0.07" />
-      <circle cx="700" cy="470" r="128" fill="none" stroke="#D8D4CC" strokeOpacity="0.35" strokeWidth="1" />
+      <circle cx="760" cy="470" r="128" fill="#D8D4CC" fillOpacity="0.05" />
+      <circle cx="760" cy="470" r="128" fill="none" stroke="#D8D4CC" strokeOpacity="0.18" strokeWidth="1" />
 
       <rect
-        x="520"
-        y="240"
+        x="580"
+        y="280"
         width="420"
         height="250"
         rx="46"
         fill="#D8D4CC"
         fillOpacity="0.07"
-        transform="rotate(18 730 365)"
+        transform="rotate(18 790 365)"
       />
       <rect
-        x="880"
-        y="300"
+        x="940"
+        y="340"
         width="260"
         height="180"
         rx="36"
         fill="#8FD8E6"
         fillOpacity="0.06"
-        transform="rotate(-14 1010 390)"
+        transform="rotate(-14 1070 430)"
       />
 
       <path
