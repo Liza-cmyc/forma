@@ -107,26 +107,45 @@ export default function Home() {
             />
             {redline ? (
               <Reveal>
-                <article className="rounded-3xl border border-forma-line bg-forma-card p-8 sm:p-10">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <span className="rounded-full border border-forma-red/50 px-3 py-1 text-xs font-medium uppercase tracking-wider text-forma-red">
-                      Экспериментальный авторский проект
-                    </span>
-                    <span className="text-sm text-forma-body">{redline.category}</span>
+                <article className="relative overflow-hidden rounded-3xl border border-forma-line bg-forma-card p-8 sm:p-10">
+                  {redline.heroVideo ? (
+                    <div className="absolute inset-0" aria-hidden="true">
+                      <video
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        preload="auto"
+                        poster={redline.heroPoster}
+                        className="h-full w-full object-cover opacity-45"
+                      >
+                        <source src={redline.heroVideo} />
+                      </video>
+                      <div className="absolute inset-0 bg-gradient-to-r from-forma-ink via-forma-ink/85 to-forma-ink/25" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-forma-ink/90 via-forma-ink/20 to-transparent" />
+                    </div>
+                  ) : null}
+                  <div className="relative">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <span className="rounded-full border border-forma-red/50 px-3 py-1 text-xs font-medium uppercase tracking-wider text-forma-red">
+                        Экспериментальный авторский проект
+                      </span>
+                      <span className="text-sm text-forma-body">{redline.category}</span>
+                    </div>
+                    <h3 className="mt-6 font-display text-4xl text-forma-paper sm:text-5xl">
+                      {redline.title}
+                    </h3>
+                    <p className="mt-4 max-w-2xl text-lg leading-relaxed text-forma-body">
+                      {redline.longDescription}
+                    </p>
+                    <a
+                      href={redline.href}
+                      className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-forma-accent transition-opacity hover:opacity-80"
+                    >
+                      Смотреть проект
+                      <span aria-hidden="true">→</span>
+                    </a>
                   </div>
-                  <h3 className="mt-6 font-display text-4xl text-forma-paper sm:text-5xl">
-                    {redline.title}
-                  </h3>
-                  <p className="mt-4 max-w-2xl text-lg leading-relaxed text-forma-body">
-                    {redline.longDescription}
-                  </p>
-                  <a
-                    href={redline.href}
-                    className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-forma-accent transition-opacity hover:opacity-80"
-                  >
-                    Смотреть проект
-                    <span aria-hidden="true">→</span>
-                  </a>
                 </article>
               </Reveal>
             ) : null}
