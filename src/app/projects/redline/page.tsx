@@ -88,6 +88,23 @@ export default function RedlinePage() {
       <SiteHeader />
       <main id="main-content">
         <section className="relative overflow-hidden">
+          {featuredEpisode?.video ? (
+            <div className="absolute inset-0" aria-hidden="true">
+              <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                poster={featuredEpisode.poster}
+                className="h-full w-full object-cover opacity-55"
+              >
+                <source src={featuredEpisode.video} />
+              </video>
+              <div className="absolute inset-0 bg-gradient-to-r from-forma-ink via-forma-ink/90 to-forma-ink/30" />
+              <div className="absolute inset-0 bg-gradient-to-t from-forma-ink via-forma-ink/50 to-forma-ink/10" />
+            </div>
+          ) : null}
           <div className="absolute inset-0">
             <div className="absolute left-1/2 top-0 h-full w-full max-w-6xl -translate-x-1/2 bg-[radial-gradient(ellipse_at_top,rgba(200,16,46,0.14),transparent_60%)]" />
           </div>
