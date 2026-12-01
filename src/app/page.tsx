@@ -56,6 +56,23 @@ export default function Home() {
       <SiteHeader />
       <main id="main-content">
         <section className="relative overflow-hidden">
+          {redline?.heroVideo ? (
+            <div className="absolute inset-0" aria-hidden="true">
+              <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                poster={redline.heroPoster}
+                className="h-full w-full object-cover opacity-60"
+              >
+                <source src={redline.heroVideo} />
+              </video>
+              <div className="absolute inset-0 bg-gradient-to-r from-forma-ink/95 via-forma-ink/70 to-forma-ink/25" />
+              <div className="absolute inset-0 bg-gradient-to-t from-forma-ink via-forma-ink/30 to-forma-ink/25" />
+            </div>
+          ) : null}
           <div className="absolute inset-0">
             <HeroVisual />
           </div>
@@ -108,7 +125,7 @@ export default function Home() {
             {redline ? (
               <Reveal>
                 <article className="relative overflow-hidden rounded-3xl border border-forma-line bg-forma-card p-8 sm:p-10">
-                  {redline.heroVideo ? (
+                  {redline.projectHeroVideo ? (
                     <div className="absolute inset-0" aria-hidden="true">
                       <video
                         autoPlay
@@ -116,10 +133,10 @@ export default function Home() {
                         loop
                         playsInline
                         preload="auto"
-                        poster={redline.heroPoster}
+                        poster={redline.projectHeroPoster}
                         className="h-full w-full object-cover opacity-70"
                       >
-                        <source src={redline.heroVideo} />
+                        <source src={redline.projectHeroVideo} />
                       </video>
                       <div className="absolute inset-0 bg-gradient-to-r from-forma-ink/90 via-forma-ink/55 to-transparent" />
                       <div className="absolute inset-0 bg-gradient-to-t from-forma-ink/70 via-transparent to-transparent" />
