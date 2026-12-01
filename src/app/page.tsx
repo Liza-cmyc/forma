@@ -1,6 +1,5 @@
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { HeroVisual } from "@/components/hero-visual";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { projects } from "@/data/projects";
@@ -73,16 +72,6 @@ export default function Home() {
               <div className="absolute inset-0 bg-gradient-to-t from-forma-ink via-forma-ink/30 to-forma-ink/25" />
             </div>
           ) : null}
-          <div className="absolute inset-0">
-            <HeroVisual />
-          </div>
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 overflow-hidden"
-          >
-            <div className="hero-blob absolute -top-24 -right-24 h-96 w-96 rounded-full bg-forma-accent/10 blur-3xl sm:h-[28rem] sm:w-[28rem]" />
-            <div className="hero-blob-red absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-forma-red/10 blur-3xl sm:h-[30rem] sm:w-[30rem]" />
-          </div>
           <div className="relative mx-auto max-w-6xl px-6 pb-20 pt-32 sm:pb-24 lg:pt-40 lg:pb-32">
             <Reveal>
               <p className="text-xs font-semibold uppercase tracking-[0.28em] text-forma-red">
