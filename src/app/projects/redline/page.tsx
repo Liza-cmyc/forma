@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -6,6 +7,7 @@ import { ReelCarousel } from "@/components/reel-carousel";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { episodes } from "@/data/episodes";
+import { characters } from "@/data/characters";
 import { projects } from "@/data/projects";
 
 export const metadata: Metadata = {
@@ -49,34 +51,6 @@ const productionStages = [
   "Ключевые кадры",
   "Видеосцены",
   "Монтаж / готовые эпизоды",
-];
-
-const characters = [
-  {
-    name: "Лея Волкова",
-    role: "Главная героиня",
-    text: "Втянута в закрытую систему гонок и расследует исчезновение отца.",
-  },
-  {
-    name: "Мия «Pixel» Чен",
-    role: "Специалист по цифровой информации",
-    text: "Помогает Лее искать следы в мире REDLINE.",
-  },
-  {
-    name: "Ник Рейес",
-    role: "Механик и союзник",
-    text: "Связан с автомобильным миром REDLINE, частный механик.",
-  },
-  {
-    name: "Вега",
-    role: "Представительница системы REDLINE",
-    text: "Посредник и источник испытаний.",
-  },
-  {
-    name: "Маркус Кейн",
-    role: "Фигура из автомобильного мира",
-    text: "Связан с сюжетными загадками.",
-  },
 ];
 
 export default function RedlinePage() {
@@ -200,18 +174,32 @@ export default function RedlinePage() {
             <SectionHeading
               eyebrow="Персонажи"
               title="Лица и роли"
-              description="Галерея строится как структура проекта: портреты и короткие карточки. Пока используются эстетичные заглушки — реальные изображения появятся вместе с подтверждёнными материалами."
+              description="Шесть героев, вокруг которых строится история REDLINE."
             />
             <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {characters.map((character, index) => (
-                <Reveal key={character.name} delay={index * 70}>
-                  <div className="h-full rounded-2xl border border-forma-line bg-forma-card p-6">
-                    <h3 className="font-display text-2xl text-forma-paper">{character.name}</h3>
-                    <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-forma-red">
-                      {character.role}
-                    </p>
-                    <p className="mt-4 text-sm leading-relaxed text-forma-body">{character.text}</p>
-                  </div>
+                <Reveal key={character.id} delay={index * 70}>
+                  <article className="h-full overflow-hidden rounded-2xl border border-forma-line bg-forma-card">
+                    {character.image ? (
+                      <div className="aspect-[4/5] overflow-hidden bg-forma-ink">
+                        <Image
+                          src={character.image}
+                          alt={character.name}
+                          width={640}
+                          height={800}
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          className="h-full w-full object-cover"
+                        />
+                      </div>
+                    ) : null}
+                    <div className="p-6">
+                      <h3 className="font-display text-2xl text-forma-paper">{character.name}</h3>
+                      <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-forma-red">
+                        {character.role}
+                      </p>
+                      <p className="mt-4 text-sm leading-relaxed text-forma-body">{character.text}</p>
+                    </div>
+                  </article>
                 </Reveal>
               ))}
             </div>
