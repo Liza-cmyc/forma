@@ -81,6 +81,7 @@ const characters = [
 
 export default function RedlinePage() {
   const redline = projects.find((project) => project.slug === "redline");
+  const featuredEpisode = episodes.find((episode) => episode.video);
 
   return (
     <>
@@ -230,72 +231,26 @@ export default function RedlinePage() {
               title="Смотреть REDLINE"
               description="Главный опубликованный кейс студии. Эпизоды выходят в формате Reels / 9:16, основной язык — русский, субтитров в сборке нет."
             />
+            {featuredEpisode?.video ? (
+              <Reveal>
+                <div className="mt-14 overflow-hidden rounded-3xl border border-forma-line bg-black">
+                  <video
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    poster={featuredEpisode.poster}
+                    className="aspect-video w-full object-cover"
+                  >
+                    <source src={featuredEpisode.video} />
+                    Ваш браузер не поддерживает видео.
+                  </video>
+                </div>
+              </Reveal>
+            ) : null}
             <div className="mt-14">
               <ReelCarousel />
-            </div>
-            <div className="mt-14 space-y-6">
-              {episodes.map((episode, index) => (
-                <Reveal key={episode.id} delay={index * 60}>
-                  <article className="rounded-2xl border border-forma-line bg-forma-card p-6 sm:p-8">
-                    <div className="flex flex-wrap items-center gap-4">
-                      <span className="rounded-full border border-forma-line px-3 py-1 text-xs font-medium uppercase tracking-wider text-forma-body">
-                        Серия {episode.number}
-                      </span>
-                      {episode.title ? (
-                        <h3 className="font-display text-2xl text-forma-paper">{episode.title}</h3>
-                      ) : (
-                        <h3 className="font-display text-2xl text-forma-paper">Серия {episode.number}</h3>
-                      )}
-                      <span
-                        className={`ml-auto rounded-full px-3 py-1 text-xs font-medium uppercase tracking-wider ${
-                          episode.status === "published"
-                            ? "bg-forma-accent/10 text-forma-accent"
-                            : episode.status === "in-production"
-                            ? "bg-forma-red/10 text-forma-red"
-                            : "bg-forma-line/30 text-forma-body"
-                        }`}
-                      >
-                        {episode.status === "published"
-                          ? "Опубликована"
-                          : episode.status === "in-production"
-                          ? "В производстве"
-                          : "Готова"}
-                      </span>
-                    </div>
-                    <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-sm text-forma-body">
-                      {episode.duration ? <div>Длительность: {episode.duration}</div> : null}
-                      {episode.format ? <div>Формат: {episode.format}</div> : null}
-                      {episode.publishDate ? (
-                        <div>Опубликована: {episode.publishDate}</div>
-                      ) : null}
-                    </dl>
-                    {episode.stats ? (
-                      <div className="mt-6 flex flex-wrap gap-6 border-t border-forma-line pt-6 text-sm">
-                        {episode.stats.views ? <span>Смотры: {episode.stats.views}</span> : null}
-                        {episode.stats.likes ? <span>Лайки: {episode.stats.likes}</span> : null}
-                        {episode.stats.saves ? <span>Сохранения: {episode.stats.saves}</span> : null}
-                        {episode.stats.reposts ? <span>Репосты: {episode.stats.reposts}</span> : null}
-                        {episode.stats.subscriptions ? <span>Новые подписки: {episode.stats.subscriptions}</span> : null}
-                      </div>
-                    ) : null}
-                    {episode.video ? (
-                      <div className="mt-6 overflow-hidden rounded-2xl border border-forma-line bg-black">
-                        <video
-                          controls
-                          playsInline
-                          muted
-                          preload="metadata"
-                          poster={episode.poster}
-                          className="aspect-video w-full"
-                        >
-                          <source src={episode.video} />
-                          Ваш браузер не поддерживает видео.
-                        </video>
-                      </div>
-                    ) : null}
-                  </article>
-                </Reveal>
-              ))}
             </div>
           </div>
         </section>
