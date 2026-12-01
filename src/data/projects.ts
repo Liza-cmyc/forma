@@ -13,6 +13,8 @@ export interface Project {
   instagram?: string;
   heroVideo?: string;
   heroPoster?: string;
+  projectHeroVideo?: string;
+  projectHeroPoster?: string;
 }
 
 export const projects: Project[] = [
@@ -29,7 +31,9 @@ export const projects: Project[] = [
     href: "/projects/redline",
     accent: "#C8102E",
     instagram: "https://www.instagram.com/redline.universe/",
-    heroVideo: "/media/forma/projects/redline/hero.mp4",
+    heroVideo: "/media/forma/projects/redline/hero-home.mp4",
     heroPoster: "/media/forma/projects/redline/frames/010.png",
+    projectHeroVideo: "/media/forma/projects/redline/hero-redline.mp4",
+    projectHeroPoster: "/media/forma/projects/redline/frames/010.png",
   },
 ];

@@ -87,7 +87,7 @@ export default function RedlinePage() {
       <SiteHeader />
       <main id="main-content">
         <section className="relative overflow-hidden">
-          {redline?.heroVideo ? (
+          {redline?.projectHeroVideo ? (
             <div className="absolute inset-0" aria-hidden="true">
               <video
                 autoPlay
@@ -95,10 +95,10 @@ export default function RedlinePage() {
                 loop
                 playsInline
                 preload="auto"
-                poster={redline.heroPoster}
+                poster={redline.projectHeroPoster}
                 className="h-full w-full object-cover opacity-75"
               >
-                <source src={redline.heroVideo} />
+                <source src={redline.projectHeroVideo} />
               </video>
               <div className="absolute inset-0 bg-gradient-to-r from-forma-ink/90 via-forma-ink/50 to-transparent" />
               <div className="absolute inset-0 bg-gradient-to-t from-forma-ink/80 via-forma-ink/10 to-transparent" />
