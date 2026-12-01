@@ -96,12 +96,12 @@ export default function RedlinePage() {
                 playsInline
                 preload="auto"
                 poster={redline.heroPoster}
-                className="h-full w-full object-cover opacity-55"
+                className="h-full w-full object-cover opacity-75"
               >
                 <source src={redline.heroVideo} />
               </video>
-              <div className="absolute inset-0 bg-gradient-to-r from-forma-ink via-forma-ink/90 to-forma-ink/30" />
-              <div className="absolute inset-0 bg-gradient-to-t from-forma-ink via-forma-ink/50 to-forma-ink/10" />
+              <div className="absolute inset-0 bg-gradient-to-r from-forma-ink/90 via-forma-ink/50 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-forma-ink/80 via-forma-ink/10 to-transparent" />
             </div>
           ) : null}
           <div className="absolute inset-0">
