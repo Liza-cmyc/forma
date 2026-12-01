@@ -81,14 +81,13 @@ const characters = [
 
 export default function RedlinePage() {
   const redline = projects.find((project) => project.slug === "redline");
-  const featuredEpisode = episodes.find((episode) => episode.video);
 
   return (
     <>
       <SiteHeader />
       <main id="main-content">
         <section className="relative overflow-hidden">
-          {featuredEpisode?.video ? (
+          {redline?.heroVideo ? (
             <div className="absolute inset-0" aria-hidden="true">
               <video
                 autoPlay
@@ -96,10 +95,10 @@ export default function RedlinePage() {
                 loop
                 playsInline
                 preload="auto"
-                poster={featuredEpisode.poster}
+                poster={redline.heroPoster}
                 className="h-full w-full object-cover opacity-55"
               >
-                <source src={featuredEpisode.video} />
+                <source src={redline.heroVideo} />
               </video>
               <div className="absolute inset-0 bg-gradient-to-r from-forma-ink via-forma-ink/90 to-forma-ink/30" />
               <div className="absolute inset-0 bg-gradient-to-t from-forma-ink via-forma-ink/50 to-forma-ink/10" />
@@ -248,24 +247,6 @@ export default function RedlinePage() {
               title="Смотреть REDLINE"
               description="Главный опубликованный кейс студии. Эпизоды выходят в формате Reels / 9:16, основной язык — русский, субтитров в сборке нет."
             />
-            {featuredEpisode?.video ? (
-              <Reveal>
-                <div className="mt-14 overflow-hidden rounded-3xl border border-forma-line bg-black">
-                  <video
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="metadata"
-                    poster={featuredEpisode.poster}
-                    className="aspect-video w-full object-cover"
-                  >
-                    <source src={featuredEpisode.video} />
-                    Ваш браузер не поддерживает видео.
-                  </video>
-                </div>
-              </Reveal>
-            ) : null}
             <div className="mt-14">
               <ReelCarousel />
             </div>
