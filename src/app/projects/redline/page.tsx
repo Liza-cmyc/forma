@@ -180,8 +180,8 @@ export default function RedlinePage() {
               {characters.map((character, index) => (
                 <Reveal key={character.id} delay={index * 70}>
                   <article className="h-full overflow-hidden rounded-2xl border border-forma-line bg-forma-card">
-                    <div className="relative aspect-[4/5] overflow-hidden bg-forma-ink">
-                      {character.image ? (
+                    {character.image ? (
+                      <div className="aspect-[4/5] overflow-hidden bg-forma-ink">
                         <Image
                           src={character.image}
                           alt={character.name}
@@ -190,18 +190,8 @@ export default function RedlinePage() {
                           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                           className="h-full w-full object-cover"
                         />
-                      ) : (
-                        <>
-                          <div className="absolute inset-0 bg-[radial-gradient(circle_at_28%_18%,rgba(200,16,46,0.28),transparent_58%),radial-gradient(circle_at_78%_82%,rgba(143,216,230,0.18),transparent_58%)]" />
-                          <div className="absolute inset-0 flex items-center justify-center">
-                            <span className="font-display text-7xl text-forma-paper/20">
-                              {character.initials}
-                            </span>
-                          </div>
-                          <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-forma-ink to-transparent" />
-                        </>
-                      )}
-                    </div>
+                      </div>
+                    ) : null}
                     <div className="p-6">
                       <h3 className="font-display text-2xl text-forma-paper">{character.name}</h3>
                       <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-forma-red">
