@@ -56,7 +56,7 @@ export default function ContactsPage() {
                   href={`https://t.me/${site.telegram.replace(/^@/, "")}`}
                   className="mt-4 block rounded-full border border-forma-line px-7 py-4 text-center text-sm font-semibold text-forma-paper transition-colors hover:border-forma-accent hover:text-forma-accent"
                 >
-                  Telegram
+                  Написать в Telegram
                 </a>
               ) : null}
               {hasInstagram ? (
@@ -68,14 +68,6 @@ export default function ContactsPage() {
                 </a>
               ) : null}
             </div>
-          </Reveal>
-
-          <Reveal delay={180}>
-            <p className="mt-8 text-sm leading-relaxed text-forma-body">
-              Форма заявки откроется вместе с рабочим каналом отправки. Сейчас —
-              email, Telegram и Instagram. Без фейковых кнопок и декоративных
-              несвязанных ссылок.
-            </p>
           </Reveal>
 
           <Reveal delay={240}>
