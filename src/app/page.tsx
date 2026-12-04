@@ -4,6 +4,7 @@ import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { projects } from "@/data/projects";
 import { site } from "@/data/site";
+import { asset } from "@/lib/base-path";
 
 const directions = [
   {
@@ -88,13 +89,13 @@ export default function Home() {
               </p>
               <div className="mt-10 flex flex-wrap gap-4">
                 <a
-                  href="/projects/redline"
+                  href={asset("/projects/redline")}
                   className="rounded-full bg-forma-accent px-7 py-3.5 text-sm font-semibold text-forma-ink transition-opacity hover:opacity-90"
                 >
                   Смотреть проекты
                 </a>
                 <a
-                  href="/contacts"
+                  href={asset("/contacts")}
                   className="rounded-full border border-forma-line px-7 py-3.5 text-sm font-semibold text-forma-paper transition-colors hover:border-forma-accent hover:text-forma-accent"
                 >
                   Обсудить проект
@@ -231,7 +232,7 @@ export default function Home() {
                 Расскажите о задаче — разберём направление, объём и формат.
               </p>
               <a
-                href="/contacts"
+                href={asset("/contacts")}
                 className="mt-10 inline-block rounded-full bg-forma-accent px-8 py-4 text-sm font-semibold text-forma-ink transition-opacity hover:opacity-90"
               >
                 Обсудить проект

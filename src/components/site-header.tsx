@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { asset } from "@/lib/base-path";
 
 const navLinks = [
   { href: "/projects/redline", label: "Проекты" },
@@ -28,7 +29,7 @@ export function SiteHeader() {
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
         <a
-          href="/"
+          href={asset("/")}
           className="font-display text-base tracking-[0.2em] text-forma-paper transition-opacity hover:opacity-80"
         >
           ФОРМА
@@ -37,7 +38,7 @@ export function SiteHeader() {
           {navLinks.map((link) => (
             <a
               key={link.href}
-              href={link.href}
+              href={asset(link.href)}
               className="text-sm text-forma-body transition-colors hover:text-forma-paper"
             >
               {link.label}
@@ -45,7 +46,7 @@ export function SiteHeader() {
           ))}
         </nav>
         <a
-          href="/contacts"
+          href={asset("/contacts")}
           className="rounded-full border border-forma-line px-5 py-2.5 text-sm text-forma-paper transition-colors hover:border-forma-accent hover:text-forma-accent"
         >
           Обсудить проект

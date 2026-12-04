@@ -1,3 +1,5 @@
+import { asset } from "@/lib/base-path";
+
 export type ProjectStatus = "published" | "in-production" | "draft";
 
 export interface Project {
@@ -28,12 +30,12 @@ export const projects: Project[] = [
       "REDLINE — авторский кинематографичный сериал, созданный с использованием генеративных инструментов. История о закрытой системе гонок, загадках прошлого и поиске ответов. Автомобильные сцены, визуальная атмосфера и повествование соединяются в единый мир.",
     status: "published",
     featured: true,
-    href: "/projects/redline",
+    href: asset("/projects/redline"),
     accent: "#C8102E",
     instagram: "https://www.instagram.com/redline.universe/",
-    heroVideo: "/media/forma/projects/redline/hero-home.mp4",
-    heroPoster: "/media/forma/projects/redline/frames/010.png",
-    projectHeroVideo: "/media/forma/projects/redline/hero-redline.mp4",
-    projectHeroPoster: "/media/forma/projects/redline/frames/010.png",
+    heroVideo: asset("/media/forma/projects/redline/hero-home.mp4"),
+    heroPoster: asset("/media/forma/projects/redline/frames/010.png"),
+    projectHeroVideo: asset("/media/forma/projects/redline/hero-redline.mp4"),
+    projectHeroPoster: asset("/media/forma/projects/redline/frames/010.png"),
   },
 ];

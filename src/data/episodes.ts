@@ -1,3 +1,5 @@
+import { asset } from "@/lib/base-path";
+
 export type EpisodeStatus = "published" | "in-production" | "ready";
 
 export interface EpisodeStats {
@@ -81,8 +83,8 @@ export const episodes: Episode[] = [
     duration: null,
     format: "Reels / 9:16",
     source: null,
-    poster: "/media/forma/projects/redline/frames/010.png",
-    video: "/media/forma/projects/redline/episodes/s01e04/title.mp4",
+    poster: asset("/media/forma/projects/redline/frames/010.png"),
+    video: asset("/media/forma/projects/redline/episodes/s01e04/title.mp4"),
     stats: null,
   },
 ];

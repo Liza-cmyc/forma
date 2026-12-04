@@ -1,4 +1,5 @@
 import { site } from "@/data/site";
+import { asset } from "@/lib/base-path";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -13,9 +14,9 @@ export function SiteFooter() {
           </p>
         </div>
         <nav className="flex flex-wrap gap-x-8 gap-y-2" aria-label="Навигация в подвале">
-          <a href="/" className="text-sm text-forma-body transition-colors hover:text-forma-paper">Главная</a>
-          <a href="/projects/redline" className="text-sm text-forma-body transition-colors hover:text-forma-paper">Проекты</a>
-          <a href="/contacts" className="text-sm text-forma-body transition-colors hover:text-forma-paper">Контакт</a>
+          <a href={asset("/")} className="text-sm text-forma-body transition-colors hover:text-forma-paper">Главная</a>
+          <a href={asset("/projects/redline")} className="text-sm text-forma-body transition-colors hover:text-forma-paper">Проекты</a>
+          <a href={asset("/contacts")} className="text-sm text-forma-body transition-colors hover:text-forma-paper">Контакт</a>
         </nav>
         <p className="text-sm text-forma-body">© {year} {site.name}</p>
       </div>
