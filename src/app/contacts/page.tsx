@@ -6,7 +6,7 @@ import { Reveal } from "@/components/reveal";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Контакт — ФОРМА",
+  title: "Контакт",
   description: "Обсудить визуальный проект студии ФОРМА.",
 };
 
