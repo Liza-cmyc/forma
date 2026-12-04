@@ -34,8 +34,8 @@ export const projects: Project[] = [
     accent: "#C8102E",
     instagram: "https://www.instagram.com/redline.universe/",
     heroVideo: asset("/media/forma/projects/redline/hero-home.mp4"),
-    heroPoster: asset("/media/forma/projects/redline/frames/010.png"),
+    heroPoster: asset("/media/forma/projects/redline/frames/010.jpg"),
     projectHeroVideo: asset("/media/forma/projects/redline/hero-redline.mp4"),
-    projectHeroPoster: asset("/media/forma/projects/redline/frames/010.png"),
+    projectHeroPoster: asset("/media/forma/projects/redline/frames/010.jpg"),
   },
 ];

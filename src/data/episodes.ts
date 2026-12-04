@@ -83,7 +83,7 @@ export const episodes: Episode[] = [
     duration: null,
     format: "Reels / 9:16",
     source: null,
-    poster: asset("/media/forma/projects/redline/frames/010.png"),
+    poster: asset("/media/forma/projects/redline/frames/010.jpg"),
     video: asset("/media/forma/projects/redline/episodes/s01e04/title.mp4"),
     stats: null,
   },
